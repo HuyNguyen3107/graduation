@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giáng sinh rực rỡ</title>
+    <style>
+        :root {
+            --bg: #0c1a1c;
+            --primary: #e53e3e;
+            --gold: #f6d55c;
+            --white: #ffffff;
+            --green: #38a169;
+            --dark-green: #2f855a;
+            --shadow: rgba(0,0,0,.35);
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background: linear-gradient(180deg, #0c1a1c 0%, #1a202c 40%, #0c1a1c 100%);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            padding: 60px 24px 40px;
+            position: relative;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 48px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px var(--shadow);
+        }
+        .header p {
+            margin: 12px 0 0;
+            font-size: 18px;
+            color: var(--gold);
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 40px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+        .card {
+            background: linear-gradient(145deg, var(--green) 0%, var(--dark-green) 100%);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px var(--shadow);
+            transition: transform .25s ease, box-shadow .25s ease;
+            position: relative;
+        }
+        .card:nth-child(even) {
+            background: linear-gradient(145deg, var(--primary) 0%, #c53030 100%);
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,.5);
+        }
+        .card-media {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            transition: transform .4s ease;
+        }
+        .card:hover .card-media { transform: scale(1.03); }
+        .card-content {
+            padding: 18px 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+        }
+        .card-desc {
+            font-size: 15px;
+            color: rgba(255,255,255,.85);
+        }
+        .footer {
+            text-align: center;
+            color: var(--gold);
+            font-size: 14px;
+            padding: 0 0 60px;
+        }
+        .accent {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .accent:hover { text-decoration: underline; }
+        .accent:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        /* Tuyết rơi */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: var(--white);
+            font-size: 1em;
+            animation: fall linear infinite;
+            pointer-events: none;
+            user-select: none;
+            z-index: 1000;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        /* Đèn nhấp nháy */
+        .lights {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--primary) 0 12px,
+                var(--gold) 12px 24px,
+                var(--green) 24px 36px,
+                var(--white) 36px 48px
+            );
+            box-shadow: 0 2px 12px rgba(0,0,0,.4);
+            animation: twinkle 2s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .8; }
+        }
+        .game { 
+            margin-top: 24px; 
+            text-align: center; 
+        }
+        .game-title { 
+            font-size: 24px; 
+            font-weight: 700; 
+            color: var(--gold); 
+            margin: 8px 0 12px; 
+        }
+        .game-stage { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 10px 0 18px; 
+        }
+        .tree { 
+            position: relative; 
+            width: 220px; 
+            height: 260px; 
+            margin: 10px auto 14px; 
+            filter: drop-shadow(0 6px 16px rgba(0,0,0,.45)); 
+            transform-origin: 50% 100%; 
+        }
+        .star { 
+            position: absolute; 
+            top: -18px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            font-size: 28px; 
+            color: var(--gold); 
+            text-shadow: 0 2px 8px var(--shadow); 
+        }
+        .tri { 
+            position: absolute; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            border-left: 70px solid transparent; 
+            border-right: 70px solid transparent; 
+            border-bottom: 90px solid var(--green); 
+        }
+        .tri.t2 { 
+            top: 36px; 
+            border-left-width: 90px; 
+            border-right-width: 90px; 
+            border-bottom-width: 120px; 
+            border-bottom-color: var(--dark-green); 
+        }
+        .tri.t3 { 
+            top: 84px; 
+            border-left-width: 110px; 
+            border-right-width: 110px; 
+            border-bottom-width: 150px; 
+            border-bottom-color: var(--green); 
+        }
+        .trunk { 
+            position: absolute; 
+            bottom: 0; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 36px; 
+            height: 42px; 
+            background: #7c3f2a; 
+            border-radius: 6px; 
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); 
+        }
+        .orn { 
+            position: absolute; 
+            width: 12px; 
+            height: 12px; 
+            border-radius: 50%; 
+            background: var(--gold); 
+            box-shadow: 0 2px 6px rgba(0,0,0,.4); 
+        }
+        .orn.o1 { top: 52px; left: 38%; }
+        .orn.o2 { top: 92px; left: 62%; background: var(--primary); }
+        .orn.o3 { top: 138px; left: 30%; background: var(--white); }
+        .orn.o4 { top: 182px; left: 66%; background: var(--primary); }
+        .shake-btn { 
+            padding: 10px 18px; 
+            border-radius: 999px; 
+            border: 1px solid rgba(255,255,255,.2); 
+            background: linear-gradient(180deg, var(--primary), #c53030); 
+            color: var(--white); 
+            font-weight: 700; 
+            cursor: pointer; 
+            box-shadow: 0 6px 18px rgba(229,62,62,.35); 
+        }
+        .shake-btn:hover { filter: brightness(1.05); }
+        .shake-btn:focus-visible { outline: 3px solid rgba(246,213,92,.9); outline-offset: 2px; }
+        .shaking { 
+            animation: shake .9s ease; 
+        }
+        @keyframes shake { 
+            0% { transform: rotate(0deg); }
+            20% { transform: rotate(-3deg); }
+            40% { transform: rotate(3deg); }
+            60% { transform: rotate(-2deg); }
+            80% { transform: rotate(2deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .result-backdrop { 
+            position: fixed; 
+            inset: 0; 
+            background: rgba(0,0,0,.55); 
+            display: none; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 1100; 
+        }
+        .result-backdrop.active { display: flex; }
+        .result { 
+            background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.06)); 
+            border: 1px solid rgba(255,255,255,.18); 
+            border-radius: 16px; 
+            padding: 18px 20px; 
+            min-width: 280px; 
+            max-width: 90vw;
+            box-shadow: 0 12px 36px rgba(0,0,0,.45); 
+            text-align: center; 
+        }
+        .result-title { 
+            font-size: 18px; 
+            color: var(--gold); 
+            font-weight: 700; 
+            margin-bottom: 6px; 
+        }
+        .result-text { 
+            font-size: 20px; 
+            font-weight: 700; 
+            margin-bottom: 12px; 
+        }
+        .gift { 
+            position: fixed; 
+            top: -10px; 
+            animation: fall linear infinite; 
+            z-index: 1000; 
+        }
+        @media (min-width: 1400px) {
+            .header h1 { font-size: 56px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake, .gift { display: none; }
+            .lights { animation: none; }
+            .shaking { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="lights"></div>
+    <header class="header">
+        <h1>🎄 Giáng sinh an lành 🎄</h1>
+        <p>Chúc bạn một mùa lễ ấm áp và tràn ngập niềm vui!</p>
+    </header>
+    <main class="container grid">
+        <article class="card">
+            <img class="card-media" src="imgs/480554230_4120353571527170_2307952965754842743_n.jpg" alt="Ảnh Giáng sinh 1" loading="lazy">
+            <div class="card-content">
+                <div class="card-title">Ngôi sao noel</div>
+                <div class="card-desc">Tỏa sáng giữa mùa đông lạnh giá, mang lại hy vọng và ánh sáng.</div>
+            </div>
+        </article>
+        <article class="card">
+            <img class="card-media" src="imgs/486115122_4151069235122270_7316341689842697512_n.jpg" alt="Ảnh Giáng sinh 2" loading="lazy">
+            <div class="card-content">
+                <div class="card-title">Cây thông xanh</div>
+                <div class="card-desc">Biểu tượng của sự sống và may mắn, gắn kết gia đình trong đêm lễ.</div>
+            </div>
+        </article>
+        <article class="card">
+            <img class="card-media" src="imgs/486666415_4154486204780573_4099813383643867937_n.jpg" alt="Ảnh Giáng sinh 3" loading="lazy">
+            <div class="card-content">
+                <div class="card-title">Quà tặng yêu thương</div>
+                <div class="card-desc">Trao gửi niềm vui, gắn kết trái tim mùa lễ hội.</div>
+            </div>
+        </article>
+    </main>
+    <section class="container game">
+        <h2 class="game-title">Shaking Tree • Lắc cây nhận quà</h2>
+        <div class="game-stage">
+            <div class="tree" id="xmas-tree">
+                <div class="star">⭐</div>
+                <div class="tri t3"></div>
+                <div class="tri t2"></div>
+                <div class="tri t1"></div>
+                <span class="orn o1"></span>
+                <span class="orn o2"></span>
+                <span class="orn o3"></span>
+                <span class="orn o4"></span>
+                <div class="trunk"></div>
+            </div>
+        </div>
+        <button class="shake-btn" id="shake-btn" aria-label="Lắc cây nhận quà">🎁 Lắc cây</button>
+    </section>
+    <div class="result-backdrop" id="result-backdrop">
+        <div class="result" role="dialog" aria-modal="true" aria-labelledby="result-title" tabindex="-1">
+            <div class="result-title" id="result-title">Bạn nhận được quà!</div>
+            <div class="result-text" id="result-text" aria-live="polite"></div>
+            <button class="shake-btn" id="play-again">Lắc lần nữa</button>
+        </div>
+    </div>
+    <div class="footer">Merry Christmas & Happy New Year • <a class="accent" href="#">Gửi lời chúc</a></div>
+    <script>
+        /* Tuyết rơi ngẫu nhiên */
+        function createSnowflake() {
+            const el = document.createElement('div');
+            el.className = 'snowflake';
+            el.innerHTML = '❄';
+            el.style.left = Math.random() * 100 + '%';
+            el.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            el.style.opacity = Math.random();
+            el.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            el.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+        }
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduceMotion) setInterval(createSnowflake, 300);
+    </script>
+    <script>
+        const gifts = ['Gấu bông', 'Hộp kẹo', 'Tất Noel', 'Thiệp chúc', 'Voucher 50%', 'Chuông bạc', 'Ngôi sao vàng', 'Bánh gừng', 'Cốc xinh', 'Móc khoá'];
+        const giftEmojis = ['🎁','🍬','🧦','⭐','🔔'];
+        const tree = document.getElementById('xmas-tree');
+        const btn = document.getElementById('shake-btn');
+        const backdrop = document.getElementById('result-backdrop');
+        const resultText = document.getElementById('result-text');
+        const playAgain = document.getElementById('play-again');
+        let busy = false;
+        function spawnGift() {
+            if (reduceMotion) return;
+            const el = document.createElement('div');
+            el.className = 'gift';
+            el.innerHTML = giftEmojis[Math.floor(Math.random()*giftEmojis.length)];
+            el.style.left = Math.random()*100 + '%';
+            el.style.animationDuration = (Math.random()*2 + 2.2) + 's';
+            el.style.opacity = Math.random();
+            el.style.fontSize = (Math.random()*16 + 18) + 'px';
+            el.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 4800);
+        }
+        function shake() {
+            if (busy) return;
+            busy = true;
+            tree.classList.add('shaking');
+            for (let i=0;i<14;i++) setTimeout(spawnGift, i*120);
+            const won = gifts[Math.floor(Math.random()*gifts.length)];
+            setTimeout(() => {
+                resultText.textContent = won;
+                document.getElementById('result-backdrop').classList.add('active');
+                tree.classList.remove('shaking');
+                const dialog = document.querySelector('.result');
+                if (dialog) dialog.focus();
+                busy = false;
+            }, 1100);
+        }
+        if (btn) btn.addEventListener('click', shake);
+        if (playAgain) playAgain.addEventListener('click', () => {
+            document.getElementById('result-backdrop').classList.remove('active');
+        });
+        const backdropEl = document.getElementById('result-backdrop');
+        if (backdropEl) backdropEl.addEventListener('click', (e) => {
+            if (e.target === backdropEl) backdropEl.classList.remove('active');
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') backdrop.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
